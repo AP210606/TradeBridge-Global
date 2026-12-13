@@ -14,7 +14,7 @@ import {
 } from 'lucide-react';
 import type { PublicPage } from './PublicHeaderFooter';
 import { useAuth } from '../context/AuthContext';
-import { COUNTRY_CHECKLISTS } from '../data/tradeToolsData';
+import { COUNTRY_CHECKLISTS, REFERENCE_DISCLAIMERS, type CountryDocChecklist } from '../data/tradeToolsData';
 import type {
   BusinessDirectoryRecord,
   CategoryRecord,
@@ -1128,9 +1128,9 @@ export const PublicPages: React.FC<{
     return (
       <div className="max-w-5xl mx-auto px-6 py-10 space-y-6">
         <h1 className="text-3xl font-bold text-slate-900 dark:text-white font-display">Country-wise Import & Export Guide</h1>
-        <p className="text-sm text-slate-500">Reference documentation requirements across key international corridors.</p>
+        <p className="text-sm text-slate-500">{REFERENCE_DISCLAIMERS.countryChecklists}</p>
         <div className="space-y-4">
-          {COUNTRY_CHECKLISTS.map((c) => (
+          {COUNTRY_CHECKLISTS.map((c: CountryDocChecklist) => (
             <div key={c.country} className="bg-white dark:bg-[#0F1E33] border border-slate-200 dark:border-slate-800 rounded-xl p-6 space-y-2">
               <div className="flex justify-between items-center">
                 <h2 className="text-lg font-bold text-slate-900 dark:text-white">{c.country}</h2>
