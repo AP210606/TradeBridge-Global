@@ -8,3 +8,5 @@ coverage/
 !.env.example
 data/
 storage/
+!src/data/
+!src/data/**

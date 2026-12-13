@@ -16,9 +16,12 @@ import {
   CONTAINER_SPECS,
   COUNTRY_CHECKLISTS,
   HS_CODE_DIRECTORY,
+  INDICATIVE_FX_RATES_AS_OF,
   INCOTERMS_2020,
   INDICATIVE_FX_RATES,
+  TRADE_REFERENCE_SOURCES,
 } from '../data/tradeToolsData';
+import type {CurrencyCode} from '../data/tradeToolsData';
 import { useAuth } from '../context/AuthContext';
 
 type ToolId =
@@ -95,8 +98,8 @@ export const TradeToolsSuite: React.FC = () => {
 
   // 3. Currency Converter
   const [fxAmount, setFxAmount] = useState(10000);
-  const [fxFrom, setFxFrom] = useState('USD');
-  const [fxTo, setFxTo] = useState('INR');
+  const [fxFrom, setFxFrom] = useState<CurrencyCode>('USD');
+  const [fxTo, setFxTo] = useState<CurrencyCode>('INR');
   const [fxCustomRate, setFxCustomRate] = useState<string>('');
 
   const fxResult = useMemo(() => {
@@ -323,7 +326,9 @@ export const TradeToolsSuite: React.FC = () => {
               <div>
                 <h2 className="text-xl font-bold text-slate-900 dark:text-white font-display">Trade Currency Converter</h2>
                 <p className="text-xs text-slate-500 mt-0.5">
-                  Uses indicative baseline reference rates. Enter your bank or FX provider forward rate below for binding trade quotes.
+                  Static indicative reference rates as of {INDICATIVE_FX_RATES_AS_OF} (ECB reference rates; AED uses its USD peg), not live quotes. Sources:{' '}
+                  <a href={TRADE_REFERENCE_SOURCES.ecbExchangeRates} target="_blank" rel="noreferrer" className="text-teal-700 dark:text-teal-400 hover:underline">ECB</a> and{' '}
+                  <a href={TRADE_REFERENCE_SOURCES.uaeExchangeRatePolicy} target="_blank" rel="noreferrer" className="text-teal-700 dark:text-teal-400 hover:underline">Central Bank of the UAE</a>. Enter a verified rate for current trade quotes.
                 </p>
               </div>
               <div className="grid grid-cols-1 sm:grid-cols-4 gap-4">
@@ -332,7 +337,7 @@ export const TradeToolsSuite: React.FC = () => {
                   <label className="block text-xs font-medium text-slate-600 dark:text-slate-300 mb-1">From</label>
                   <select
                     value={fxFrom}
-                    onChange={(e) => setFxFrom(e.target.value)}
+                    onChange={(e) => setFxFrom(e.target.value as CurrencyCode)}
                     className="w-full px-3 py-2 text-sm rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900"
                   >
                     {Object.keys(INDICATIVE_FX_RATES).map((c) => (
@@ -344,7 +349,7 @@ export const TradeToolsSuite: React.FC = () => {
                   <label className="block text-xs font-medium text-slate-600 dark:text-slate-300 mb-1">To</label>
                   <select
                     value={fxTo}
-                    onChange={(e) => setFxTo(e.target.value)}
+                    onChange={(e) => setFxTo(e.target.value as CurrencyCode)}
                     className="w-full px-3 py-2 text-sm rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900"
                   >
                     {Object.keys(INDICATIVE_FX_RATES).map((c) => (
@@ -382,7 +387,10 @@ export const TradeToolsSuite: React.FC = () => {
             <div className="space-y-5">
               <div>
                 <h2 className="text-xl font-bold text-slate-900 dark:text-white font-display">HS Code Reference Finder</h2>
-                <p className="text-xs text-slate-500 mt-0.5">Search WCO Harmonized System chapters and common industrial classifications. Always confirm final 8/10-digit national tariff codes with a licensed customs broker.</p>
+                <p className="text-xs text-slate-500 mt-0.5">
+                  Search WCO Harmonized System chapter references and common classifications. Always confirm final national tariff codes with a licensed customs broker. Source:{' '}
+                  <a href={TRADE_REFERENCE_SOURCES.hsNomenclature} target="_blank" rel="noreferrer" className="text-teal-700 dark:text-teal-400 hover:underline">WCO HS Nomenclature</a>.
+                </p>
               </div>
               <input
                 type="text"
@@ -474,7 +482,11 @@ export const TradeToolsSuite: React.FC = () => {
                 <h2 className="text-xl font-bold text-slate-900 dark:text-white font-display">
                   {activeTool === 'cbm' ? 'CBM (Cubic Meter) Calculator' : 'Container Volume & Load Calculator'}
                 </h2>
-                <p className="text-xs text-slate-500 mt-0.5">Compute carton volume, total shipment CBM, payload utilization, and required FCL containers.</p>
+                <p className="text-xs text-slate-500 mt-0.5">
+                  Compute carton volume, total shipment CBM, payload utilization, and required FCL containers. These static specifications are indicative; actual dimensions and payload vary by equipment. Sources:{' '}
+                  <a href={TRADE_REFERENCE_SOURCES.containerSpecs} target="_blank" rel="noreferrer" className="text-teal-700 dark:text-teal-400 hover:underline">carrier data</a> and{' '}
+                  <a href={TRADE_REFERENCE_SOURCES.containerStandard} target="_blank" rel="noreferrer" className="text-teal-700 dark:text-teal-400 hover:underline">ISO 668</a>.
+                </p>
               </div>
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
                 <NumField label="Carton Length (cm)" value={lenCm} onChange={setLenCm} />
@@ -518,7 +530,7 @@ export const TradeToolsSuite: React.FC = () => {
                   <label className="block text-xs font-medium text-slate-600 dark:text-slate-300 mb-1">Mode</label>
                   <select
                     value={frMode}
-                    onChange={(e) => setFrMode(e.target.value as any)}
+                    onChange={(e) => setFrMode(e.target.value as 'Sea LCL' | 'Sea FCL' | 'Air Freight')}
                     className="w-full px-3 py-2 text-sm rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900"
                   >
                     <option value="Sea LCL">Sea LCL (per CBM)</option>
@@ -575,7 +587,10 @@ export const TradeToolsSuite: React.FC = () => {
             <div className="space-y-5">
               <div>
                 <h2 className="text-xl font-bold text-slate-900 dark:text-white font-display">Incoterms 2020 Trade Terms Guide</h2>
-                <p className="text-xs text-slate-500 mt-0.5">Standard ICC international commercial terms defining cost, carriage, insurance, and risk transfer.</p>
+                <p className="text-xs text-slate-500 mt-0.5">
+                  Summary of ICC Incoterms 2020 allocations for cost, carriage, insurance, and risk transfer; consult the official rules for contract use. Source:{' '}
+                  <a href={TRADE_REFERENCE_SOURCES.incoterms} target="_blank" rel="noreferrer" className="text-teal-700 dark:text-teal-400 hover:underline">ICC Incoterms rules</a>.
+                </p>
               </div>
               <div className="overflow-x-auto border border-slate-200 dark:border-slate-800 rounded-xl">
                 <table className="w-full text-left text-sm">
@@ -608,7 +623,7 @@ export const TradeToolsSuite: React.FC = () => {
             <div className="space-y-5">
               <div>
                 <h2 className="text-xl font-bold text-slate-900 dark:text-white font-display">Country-wise Documentation Checklist</h2>
-                <p className="text-xs text-slate-500 mt-0.5">Core commercial and customs filing requirements by destination. Verify commodity-specific permits with your customs broker.</p>
+                <p className="text-xs text-slate-500 mt-0.5">Indicative examples of common commercial and customs documents, not a definitive mandatory list. Confirm current requirements for the commodity and shipment with the official customs authority or a licensed broker.</p>
               </div>
               <div className="space-y-4">
                 {COUNTRY_CHECKLISTS.map((c) => (
@@ -618,10 +633,11 @@ export const TradeToolsSuite: React.FC = () => {
                       <span className="text-xs text-slate-500">{c.region} · {c.officialPortal}</span>
                     </div>
                     <ul className="grid grid-cols-1 sm:grid-cols-2 gap-1.5 text-xs text-slate-700 dark:text-slate-300 mb-2">
-                      {c.mandatoryDocs.map((d) => (
+                      {c.commonDocs.map((d) => (
                         <li key={d}>• {d}</li>
                       ))}
                     </ul>
+                    <a href={c.sourceUrl} target="_blank" rel="noreferrer" className="text-xs text-teal-700 dark:text-teal-400 hover:underline">{c.officialPortal}</a>
                     <p className="text-xs text-slate-500">{c.regulatoryNotes}</p>
                   </div>
                 ))}

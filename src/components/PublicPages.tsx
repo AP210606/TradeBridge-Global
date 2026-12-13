@@ -1134,10 +1134,10 @@ export const PublicPages: React.FC<{
             <div key={c.country} className="bg-white dark:bg-[#0F1E33] border border-slate-200 dark:border-slate-800 rounded-xl p-6 space-y-2">
               <div className="flex justify-between items-center">
                 <h2 className="text-lg font-bold text-slate-900 dark:text-white">{c.country}</h2>
-                <span className="text-xs text-slate-500">{c.officialPortal}</span>
+                <a href={c.sourceUrl} target="_blank" rel="noreferrer" className="text-xs text-teal-700 dark:text-teal-400 hover:underline">{c.officialPortal}</a>
               </div>
               <p className="text-xs text-slate-600 dark:text-slate-300">{c.regulatoryNotes}</p>
-              <div className="text-xs text-slate-500 pt-1">Required: {c.mandatoryDocs.join(' · ')}</div>
+              <div className="text-xs text-slate-500 pt-1">Common documents to verify: {c.commonDocs.join(' · ')}</div>
             </div>
           ))}
         </div>
