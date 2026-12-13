@@ -1,0 +1,6 @@
+{
+  "name": "TradeBridge Global",
+  "description": "End-to-end global B2B import-export ecosystem connecting buyers, manufacturers, suppliers, logistics partners, customs brokers, and inspection agencies.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

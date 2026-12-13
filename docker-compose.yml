@@ -1,0 +1,34 @@
+version: "3.9"
+
+services:
+  mongodb:
+    image: mongo:7
+    restart: unless-stopped
+    ports:
+      - "27017:27017"
+    volumes:
+      - mongo_data:/data/db
+
+  tradebridge:
+    build: .
+    restart: unless-stopped
+    ports:
+      - "3000:3000"
+    environment:
+      - NODE_ENV=production
+      - PORT=3000
+      - MONGODB_URI=mongodb://mongodb:27017/tradebridge
+      - JWT_SECRET=${JWT_SECRET:-change_this_jwt_secret_in_prod}
+      - JWT_REFRESH_SECRET=${JWT_REFRESH_SECRET:-change_this_refresh_secret_in_prod}
+      - GEMINI_API_KEY=${GEMINI_API_KEY:-}
+      - APP_URL=${APP_URL:-http://localhost:3000}
+    depends_on:
+      - mongodb
+    volumes:
+      - app_storage:/app/storage
+      - app_data:/app/data
+
+volumes:
+  mongo_data:
+  app_storage:
+  app_data:
