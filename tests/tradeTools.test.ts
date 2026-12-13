@@ -229,7 +229,7 @@ describe('All 13 Trade Tools Verification', () => {
     expect(REFERENCE_DISCLAIMERS.countryChecklists.toLowerCase()).toContain('reference');
     for (const entry of COUNTRY_CHECKLISTS) {
       expect(entry.country.length).toBeGreaterThan(2);
-      expect(entry.mandatoryDocs.length).toBeGreaterThanOrEqual(4);
+      expect(entry.commonDocs.length).toBeGreaterThanOrEqual(4);
       expect(entry.officialPortal.length).toBeGreaterThan(5);
       expect(entry.regulatoryNotes.length).toBeGreaterThan(10);
     }

@@ -173,3 +173,16 @@ export const TRADE_REFERENCE_SOURCES = {
   ecbExchangeRates: 'https://data.ecb.europa.eu/data/datasets/EXR',
   uaeExchangeRatePolicy: 'https://www.centralbank.ae/',
 };
+
+export const REFERENCE_DISCLAIMERS = {
+  hsCodes:
+    'WCO Harmonized System 6-digit reference headings. Final national tariff codes and duty rates must be verified against destination customs schedules.',
+  incoterms:
+    'Based on International Chamber of Commerce (ICC) Incoterms® 2020 rules.',
+  containerSpecs:
+    'Standard ISO container internal dimensions and payload benchmarks; verify exact tare/payload limits with your ocean carrier.',
+  fxRates:
+    `Static indicative reference rates as of ${INDICATIVE_FX_RATES_AS_OF} relative to USD — NOT live market feeds. Enter your bank or FX provider forward rate for binding quotes.`,
+  countryChecklists:
+    'General indicative reference checklists across key international corridors. Commodity-specific permits, certificates, and filings must be verified with official customs portals or a licensed broker.',
+} as const;

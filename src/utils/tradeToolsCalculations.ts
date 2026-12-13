@@ -75,8 +75,9 @@ export function convertTradeCurrency(
   to: string,
   customRate?: string | number
 ): CurrencyConvertResult {
-  const fromRate = INDICATIVE_FX_RATES[from] || 1;
-  const toRate = INDICATIVE_FX_RATES[to] || 1;
+  const rates: Partial<Record<string, number>> = INDICATIVE_FX_RATES;
+  const fromRate = rates[from] ?? 1;
+  const toRate = rates[to] ?? 1;
   const baseUsd = amount / fromRate;
   const autoRate = toRate / fromRate;
   const parsedCustom = Number(customRate);
